@@ -1,0 +1,3 @@
+/* App-level accessibility and browser defaults. Layout styles live in styles.css. */
+:focus-visible { outline: 2px solid #64704a; outline-offset: 4px; }
+::selection { background: #dfe4d4; color: #151711; }
