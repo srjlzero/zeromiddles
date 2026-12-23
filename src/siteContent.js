@@ -19,7 +19,7 @@ export const site = {
     { label: "About", href: "#about" },
     // { label: "Testimonials", href: "#testimonials" },
     { label: "Contact", href: "#contact-form" },
-    { label: "Socials", href: "#stay-in-touch" },
+    // { label: "Socials", href: "#stay-in-touch" },
   ],
   contact: {
     email: "hello@zeromiddles.com",
@@ -41,7 +41,7 @@ export const site = {
     name: "Kartik  Yadav",
     summary: "Zero Middles was founded on the belief that accessing everyday services should be simpler, more efficient and more connected. Driven by a vision to bring multiple essential services under one unified ecosystem, we combine technology, operational excellence and customer focused experiences to create a platform that connects people with the solutions they need, making everyday living more convenient and seamless.",
     role: "Founder, Zero Middles",
-    button: "LET'S CONNECT",
+    button: "LET'S BUILD TOGETHER",
     // Replace this URL with your own portrait when you are ready.
     image: "/founder1.png",
   },
@@ -101,7 +101,6 @@ export const site = {
     { label: "YouTube", network: "youtube", href: "https://www.youtube.com/@zeromiddles" },
     { label: "LinkedIn", network: "linkedin", href: "https://www.linkedin.com/company/zeromiddles/" },
     { label: "X", network: "x", href: "https://x.com/zeromiddles" },
-    { label: "Email", network: "mail", href: "mailto:hello@zeromiddles.com" },
     { label: "WhatsApp", network: "whatsapp", href: "https://wa.me/919816667699" },
   ],
   footer: {
@@ -117,10 +116,7 @@ export const site = {
 };
 
 export const enquiryOptions = [
-  "Property & Real Estate",
-  "Mobility & Transportation",
-  "Food & Daily Essentials",
-  "Home & Personal Services",
-  "Travel, Hotels & Stays",
-  "Emergency & Healthcare",
+  "Business",
+  "Careers",
+  "Help & Support",
 ];
