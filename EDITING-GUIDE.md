@@ -1,89 +1,43 @@
-# Zero Middles — easy editing guide
+# Zero Middles — Editing Guide
 
-This project has been arranged so everyday website changes can be made in **one file**.
+Most changes only need **one file**: `src/siteContent.js`.
 
-## The one file to edit most of the time
+## Edit text, images, and links (`src/siteContent.js`)
 
-Open:
+| What you want to change | Where in `src/siteContent.js` |
+| --- | --- |
+| Brand name & logo | `brandName`, `logo` |
+| Navbar links & CTA button | `navigation`, `navCta` |
+| Hero headline, paragraph, button & image | `hero` |
+| Services section heading & cards | `servicesSection`, `services` |
+| About title, paragraphs & button | `about` |
+| Founder name, bio, role, button & photos | `founder` (`desktopImage` / `mobileImage`) |
+| Testimonials heading & quotes | `testimonialsSection`, `testimonials` |
+| Contact form text, options & endpoint | `contact` |
+| Social icons & profile URLs | `socials` |
+| Footer links & copyright name | `footer` |
 
-`src/siteContent.js`
+### Adding or editing a service card
 
-It contains the website's editable content in clearly named groups. You can change the words between quotation marks without changing the page layout.
+Copy one `{ image, title, subtitle }` block inside `services`, paste it below the others, add a comma between blocks, and update the values.
 
-### What can I change there?
+### Adding or editing a testimonial
 
-| What you want to change | Where to look in `siteContent.js` |
-|---|---|
-| Brand name | `brandName` |
-| Hero title and button | `hero` |
-| Navigation labels and destinations | `navigation` and `navigationButton` |
-| Email, phone, website, WhatsApp | `contact` |
-| About section text | `about` |
-| Founder name, bio, button and photo | `founder` |
-| Testimonials | `testimonials` |
-| Property cards | `properties` |
-| Social profile links | `socials` |
-| Footer labels | `footer` |
+Each entry in `testimonials` supports `name`, `quote`, and an optional `detail` line (shown beneath the quote when present).
 
-## Common edits — step by step
+### Replacing images
 
-### 1. Change the main heading
-Find `hero` and edit `firstLine`, `secondLine` and `button`.
+Swap files inside `src/assets/` using the same filenames, or import a new file at the top of `src/siteContent.js` and assign it to the relevant field.
 
-### 2. Change the founder photograph
-Find `founder` and replace the value after `image:` with your image URL.
+## Edit colors, fonts, and spacing (`src/styles.css`)
 
-### 3. Change a property card
-Find `properties`. Each `{ ... }` block is one card. Change its `image`, `title` and `subtitle` values. Each card also includes an arrow button that links visitors to the contact form.
+Open `src/styles.css` and edit the `:root` block at the very top:
 
-To add another card, copy one complete property block, paste it below the others, add a comma between blocks, then change the details.
+- **Colors & fonts:** `--font-sans`, `--font-serif`, `--bg`, `--ink`, `--ink-muted`, `--line`
+- **Desktop section spacing:** `--hero-space-top`, `--hero-space-bottom`, `--services-space-top`, etc.
+- **Mobile section spacing:** inside the `@media (max-width: 760px)` block right beneath `:root`
+- **Section gaps:** `--services-gap`, `--about-gap`, `--testimonials-gap`, `--contact-gap`, `--footer-gap`
 
-### 4. Change a testimonial
-Find `testimonials`. Each block has a `name`, `quote` and `detail`. Replace the sample wording with a real, approved testimonial.
+## Edit page layout or SVG icons (`App.jsx`)
 
-### 5. Change social links
-Find `socials`. Change only the `href` value to the correct profile URL. Keep the `network` value unchanged unless you are intentionally changing the icon.
-
-### 6. Change contact details
-Find `contact`. Update your email, phone, website and WhatsApp details there. The form endpoint is also stored there.
-
-**Contact form note:** The form uses FormSubmit. The receiving email address must complete FormSubmit's one-time activation email before submissions can be delivered. The form has not been live-tested from this project.
-
-## Where the design lives
-
-- `src/styles.css` controls the page design.
-- `src/App.css` contains small browser and accessibility defaults.
-- At the **very bottom** of `src/styles.css`, find `SIMPLE DESIGN CONTROLS` to adjust the main theme colours and card corner radius.
-- `src/App.jsx` contains the page structure and interactive features. Each section is numbered and commented in page order. You normally do not need to edit it just to change text or images.
-
-## How to preview your changes
-
-1. Open the project folder in VS Code.
-2. Open a terminal in that folder.
-3. Run `npm install` once if dependencies are not installed.
-4. Run `npm run dev`.
-5. Open the local address shown in the terminal (usually `http://localhost:5173`).
-6. Save a file to see the browser refresh.
-
-## Important reminders
-
-- Keep quotation marks around text values.
-- Keep commas between items in lists.
-- Do not remove the `{ }`, `[ ]` or `:` punctuation around the data structure.
-- Keep a backup copy before making a large change.
-- Property listings and testimonials currently contain sample/demo content. Replace them with accurate information before publishing.
-
-
-## Property cards
-
-Edit the `properties` list in `src/siteContent.js`. Each card now uses only three fields:
-
-- `image` — the background photo URL
-- `title` — the main card title
-- `subtitle` — the smaller line beneath the title
-
-There are no status tags, prices, or property-fact badges on the cards. The card button links to the contact form. The hero image uses the first card image; changing that image also changes the hero visual.
-
-## Brand and theme
-
-The navbar brand links to the top of the page. The theme switch has been removed, and the unregistered-mark symbol has been removed from the navbar and footer.
+Sections in `App.jsx` appear in the same top-to-bottom order as the website, with clear comments marking each block (`HEADER`, `1. HERO`, `2. SERVICES`, `3. ABOUT`, `4. FOUNDER`, `5. TESTIMONIALS`, `6. CONTACT FORM`, `7. SOCIAL LINKS`, `8. FOOTER`).
