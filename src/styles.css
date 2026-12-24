@@ -39,7 +39,7 @@
   --services-gap: 24px;
   --about-gap: 22px;
   --testimonials-gap: 20px;
-  --contact-gap: 22px;
+  --contact-gap: clamp(44px, 6vw, 96px);
   --footer-gap: 18px;
 }
 
@@ -55,6 +55,7 @@
     --testimonials-space-bottom: 18px;
     --contact-space-top: 18px;
     --contact-space-bottom: 18px;
+    --contact-gap: 28px;
     --footer-space-top: 12px;
     --footer-space-bottom: 14px;
   }
@@ -1081,16 +1082,17 @@ section[id] {
    ============================================================ */
 .contact {
   display: grid;
-  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: var(--contact-gap);
   margin: 12px clamp(14px, 4vw, 60px);
-  padding: var(--contact-space-top) clamp(24px, 8vw, 118px) var(--contact-space-bottom);
+  padding: var(--contact-space-top) clamp(24px, 5vw, 88px) var(--contact-space-bottom);
   border-radius: 24px;
   background: var(--bg);
 }
 
 .contact-intro {
+  min-width: 0;
   max-width: 470px;
 }
 
@@ -1104,7 +1106,7 @@ section[id] {
   margin: 0;
   max-width: 460px;
   font-family: var(--font-serif);
-  font-size: clamp(48px, 6.3vw, 84px);
+  font-size: clamp(42px, 5.2vw, 76px);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.065em;
@@ -1114,12 +1116,9 @@ section[id] {
   font-weight: 400;
 }
 
-.contact-lede {
-  max-width: 340px;
-  margin: 25px 0 32px;
-  color: #77736b;
-  font-size: 14px;
-  line-height: 1.75;
+.contact-socials {
+  justify-content: flex-start;
+  margin: 28px 0 0;
 }
 
 .contact-form {
@@ -1242,8 +1241,8 @@ section[id] {
     font-size: clamp(47px, 12vw, 66px);
   }
 
-  .contact-lede {
-    margin: 18px 0 22px;
+  .contact-socials {
+    margin: 20px 0 8px;
   }
 
   .contact-form {
@@ -1263,21 +1262,12 @@ section[id] {
 }
 
 /* ============================================================
-   7. SOCIAL LINKS
+   6B. SOCIAL LINKS (inside Contact section)
    ============================================================ */
-.socials {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: min(calc(100% - 40px), 1080px);
-  margin: 0 auto;
-  padding: 0 clamp(18px, 4vw, 52px);
-}
-
 .social-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 12px;
 }
@@ -1337,18 +1327,18 @@ section[id] {
   background: #222;
 }
 
+.social-whatsapp,
 .social-whatsapp:hover,
 .social-whatsapp:focus-visible {
   background: #25d366;
+  color: #fff;
+  transform: translateY(-3px);
 }
 
 @media (max-width: 760px) {
-  .socials {
-    width: calc(100% - 30px);
-    padding-inline: 16px;
-  }
-
-  .social-row {
+  .social-row,
+  .contact-socials {
+    justify-content: center;
     gap: 9px;
   }
 
