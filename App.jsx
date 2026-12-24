@@ -145,6 +145,13 @@ function Testimonials() {
 
 function ContactForm() {
   const { contact } = site;
+  const [selectedInterest, setSelectedInterest] = useState(contact.interestOptions[0]);
+  const recipientEmail =
+    contact.interestEmails?.[selectedInterest] || contact.formEndpoint;
+  const formAction = recipientEmail.startsWith("http")
+    ? recipientEmail
+    : `${contact.formEndpointBase}${recipientEmail}`;
+
   return (
     <section className="contact" id="contact-form">
       <div className="contact-intro">
@@ -154,10 +161,28 @@ function ContactForm() {
           <br />
           <em>{contact.titleAccent}</em>
         </h2>
-        <p className="contact-lede">{contact.lede}</p>
+        <div
+          className="social-row contact-socials"
+          id="stay-in-touch"
+          aria-label="Connect with Zero Middles"
+        >
+          {site.socials.map((item) => (
+            <a
+              key={item.label}
+              className={`social-link social-${item.network}`}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={item.label}
+              title={item.label}
+            >
+              {SOCIAL_ICONS[item.network]}
+            </a>
+          ))}
+        </div>
       </div>
 
-      <form className="contact-form" action={contact.formEndpoint} method="POST">
+      <form className="contact-form" action={formAction} method="POST">
         <div className="form-heading">
           <span>{contact.formHeading}</span>
           <span className="form-required">{contact.requiredNote}</span>
@@ -185,9 +210,15 @@ function ContactForm() {
           </label>
           <label>
             I'm interested in
-            <select name="interest">
+            <select
+              name="interest"
+              value={selectedInterest}
+              onChange={(e) => setSelectedInterest(e.target.value)}
+            >
               {contact.interestOptions.map((option) => (
-                <option key={option}>{option}</option>
+                <option key={option} value={option}>
+                  {option}
+                </option>
               ))}
             </select>
           </label>
@@ -225,7 +256,7 @@ export default function App() {
   // Smooth fade-in as sections enter the viewport.
   useEffect(() => {
     const targets = document.querySelectorAll(
-      ".hero h1, .hero-btn, .service-card, .about, .founder, .testimonials, .contact, .socials, .footer"
+      ".hero h1, .hero-btn, .service-card, .about, .founder, .testimonials, .contact, .footer"
     );
 
     if (!("IntersectionObserver" in window)) {
@@ -404,7 +435,12 @@ export default function App() {
           <h2>{site.founder.name}</h2>
           <p>{site.founder.summary}</p>
           <p className="founder-role">{site.founder.role}</p>
-          <a className="founder-btn" href={site.founder.buttonHref}>
+          <a
+            className="founder-btn"
+            href={site.founder.buttonHref}
+            target={/^https?:\/\//.test(site.founder.buttonHref) ? "_blank" : undefined}
+            rel={/^https?:\/\//.test(site.founder.buttonHref) ? "noreferrer" : undefined}
+          >
             {site.founder.buttonText} <ArrowIcon />
           </a>
         </div>
@@ -413,29 +449,10 @@ export default function App() {
       {/* 5. TESTIMONIALS */}
       <Testimonials />
 
-      {/* 6. CONTACT FORM */}
+      {/* 6. CONTACT FORM & SOCIAL LINKS */}
       <ContactForm />
 
-      {/* 7. SOCIAL LINKS */}
-      <section className="socials" id="stay-in-touch" aria-label="Connect with Zero Middles">
-        <div className="social-row">
-          {site.socials.map((item) => (
-            <a
-              key={item.label}
-              className={`social-link social-${item.network}`}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={item.label}
-              title={item.label}
-            >
-              {SOCIAL_ICONS[item.network]}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* 8. FOOTER */}
+      {/* 7. FOOTER */}
       <footer className="footer" id="footer">
         <div className="footer-wordmark" aria-label={site.brandName}>
           {site.brandName}
